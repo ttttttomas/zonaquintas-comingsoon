@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ZonaQuintas | Próximamente</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Reset mínimo + layout */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: "Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: #0c3f34; /* verde ZQ de fondo mientras carga */
+    }
+
+    /* Contenedor a pantalla completa con safe-area */
+    .viewport {
+      min-height: 100dvh;                   /* usa dynamic vh (corrige barras móviles) */
+      padding: env(safe-area-inset-top) 
+               env(safe-area-inset-right) 
+               env(safe-area-inset-bottom) 
+               env(safe-area-inset-left);
+    }
+
+              
+    /* La imagen ocupa todo y mantiene proporción */
+    .hero {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;   /* llena siempre, recorta si hace falta */
+      object-position: center;
+    }
+
+    /* Opcional: si querés que en desktop no recorte tanto, podés pasar a contain */
+    @media (min-width: 1024px) {
+      /* .hero { object-fit: contain; background: #0c3f34; } */
+    }
+  </style>
+</head>
+<body>
+  <main class="viewport">
+    <!-- 
+      SIRVE DOS VERSIONES SI TENÉS ARTE VERTICAL PARA MOBILE.
+      - Reemplazá `proximamente-zonaquintas-vertical.jpg` por tu versión 1080x1920.
+      - El <img> final es el fallback desktop (ej. 1920x1080).
+    -->
+    <picture>
+      <source
+        srcset="mobile.jpg"
+        media="(max-width: 640px)" />
+      <img
+        class="hero"
+        src="proximamente-zonaquintas-(1).jpg"
+        alt="Próximamente ZonaQuintas" />
+    </picture>
+  </main>
+</body>
+</html>
